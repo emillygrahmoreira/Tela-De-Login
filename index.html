@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Seja Bem-Vindo</title>
+    <style>
+        /* Reset global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Tela de fundo cinza */
+        body {
+            background-color: #d1d5db; /* Cinza médio de fundo */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Texto de Boas-Vindas no topo */
+        .welcome-text {
+            color: #374151;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 3;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Formas Geométricas Decorativas (Cinza mais forte) */
+        .shape {
+            position: absolute;
+            background-color: #9ca3af; /* Cinza escuro */
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        /* Triângulos */
+        .triangle { clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+        .t1 { width: 120px; height: 120px; top: 8%; left: 6%; transform: rotate(15deg); }
+        .t2 { width: 150px; height: 150px; bottom: 12%; right: 5%; transform: rotate(-20deg); }
+
+        /* Círculos de Fundo */
+        .circle-bg { border-radius: 50%; }
+        .c1 { width: 100px; height: 100px; bottom: 15%; left: 8%; }
+        .c2 { width: 70px; height: 70px; top: 18%; right: 12%; }
+
+        /* Quadrados Rotacionados (Losangos) */
+        .square { transform: rotate(45deg); border-radius: 8px; }
+        .s1 { width: 90px; height: 90px; top: 45%; left: 12%; }
+        .s2 { width: 110px; height: 110px; bottom: 40%; right: 10%; }
+
+        /* Círculo branco em volta do formulário */
+        .circle-wrapper {
+            background-color: #ffffff;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            z-index: 2;
+            padding: 40px;
+        }
+
+        /* Container interno do formulário */
+        .login-container {
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #1f2937;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        /* Grupos de entrada */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4b5563;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Campos de login e senha estritamente em branco */
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #9ca3af;
+            border-radius: 6px;
+            font-size: 15px;
+            background-color: #ffffff;
+            color: #1f2937;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        /* Foco do input */
+        .input-group input:focus {
+            border-color: #4b5563;
+            box-shadow: 0 0 0 3px rgba(75, 85, 99, 0.15);
+        }
+
+        /* Botão de Entrar */
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: #4b5563;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background-color: #374151;
+        }
+
+        /* Link esqueci minha senha */
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: #6b7280;
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+            color: #1f2937;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Formas Geométricas de Fundo -->
+    <div class="shape triangle t1"></div>
+    <div class="shape triangle t2"></div>
+    <div class="shape circle-bg c1"></div>
+    <div class="shape circle-bg c2"></div>
+    <div class="shape square s1"></div>
+    <div class="shape square s2"></div>
+
+    <!-- Frase de Boas-Vindas -->
+    <h1 class="welcome-text">seja bem vindo!!!</h1>
+
+    <!-- Círculo Branco Central -->
+    <div class="circle-wrapper">
+        <div class="login-container">
+            <h2>Identifique-se</h2>
+            
+            <form action="#" method="POST">
+                <!-- Campo Usuário -->
+                <div class="input-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" name="username" placeholder="Digite seu usuário" required autocomplete="username">
+                </div>
+
+                <!-- Campo Senha -->
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" placeholder="Digite sua senha" required autocomplete="current-password">
+                </div>
+
+                <!-- Botão -->
+                <button type="submit" class="btn-login">Entrar</button>
+
+                <!-- Link Esqueci Minha Senha -->
+                <div class="forgot-password">
+                    <a href="#">Esqueci minha senha</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
